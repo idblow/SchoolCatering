@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ru.kr.schoolcatering.controller.ReportsController"
+      style="-fx-background-color: #D4D4D4;">
+
+    <padding>
+        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0"/>
+    </padding>
+
+    <Label fx:id="titleLabel" text="Отчёты" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #172F47;"/>
+
+    <HBox spacing="10">
+        <Label fx:id="dateLabel" text="Дата:" style="-fx-font-weight: bold; -fx-text-fill: #172F47;"/>
+        <DatePicker fx:id="datePicker" style="-fx-background-color: white; -fx-border-color: #585858; -fx-border-radius: 3;"/>
+        <Button fx:id="showButton" onAction="#onRefreshClick" text="Показать отчёты" style="-fx-background-color: #274569; -fx-text-fill: white; -fx-cursor: hand;"/>
+        <Button fx:id="todayButton" onAction="#onTodayClick" text="За сегодня" style="-fx-background-color: #585858; -fx-text-fill: white; -fx-cursor: hand;"/>
+    </HBox>
+
+    <Separator/>
+
+    <TabPane>
+        <Tab fx:id="mealTab" text="Питание по классам">
+            <TableView fx:id="mealReportTable" VBox.vgrow="ALWAYS" style="-fx-background-color: white;">
+                <columns>
+                    <TableColumn fx:id="colMealClass" text="Класс" prefWidth="150"/>
+                    <TableColumn fx:id="colMealAte" text="Питались" prefWidth="100"/>
+                    <TableColumn fx:id="colMealTotal" text="Всего учеников" prefWidth="120"/>
+                    <TableColumn fx:id="colMealPercent" text="итания" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </Tab>
+
+        <Tab fx:id="financeTab" text="Финансы">
+            <VBox spacing="10">
+                <Label fx:id="revenueTitleLabel" text="Выручка за день:" style="-fx-font-weight: bold;"/>
+                <Label fx:id="revenueLabel" text="0 ₽" style="-fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
+
+                <Label fx:id="salesCountTitleLabel" text="Количество продаж:" style="-fx-font-weight: bold;"/>
+                <Label fx:id="salesCountLabel" text="0"/>
+
+                <Label fx:id="cardCountTitleLabel" text="Оплата картой:" style="-fx-font-weight: bold;"/>
+                <Label fx:id="cardCountLabel" text="0"/>
+
+                <Label fx:id="cashCountTitleLabel" text="Оплата наличными:" style="-fx-font-weight: bold;"/>
+                <Label fx:id="cashCountLabel" text="0"/>
+
+                <TableView fx:id="transactionsTable" VBox.vgrow="ALWAYS" style="-fx-background-color: white;">
+                    <columns>
+                        <TableColumn fx:id="colTransStudent" text="Ученик" prefWidth="150"/>
+                        <TableColumn fx:id="colTransDish" text="Блюдо" prefWidth="180"/>
+                        <TableColumn fx:id="colTransTime" text="Время" prefWidth="100"/>
+                        <TableColumn fx:id="colTransSum" text="Сумма" prefWidth="80"/>
+                        <TableColumn fx:id="colTransMethod" text="Оплата" prefWidth="80"/>
+                    </columns>
+                </TableView>
+            </VBox>
+        </Tab>
+
+        <Tab fx:id="stockTab" text="Остатки продуктов">
+            <TableView fx:id="stockTable" VBox.vgrow="ALWAYS" style="-fx-background-color: white;">
+                <columns>
+                    <TableColumn fx:id="colStockName" text="Продукт" prefWidth="200"/>
+                    <TableColumn fx:id="colStockUnit" text="Ед. изм." prefWidth="100"/>
+                    <TableColumn fx:id="colStockCurrent" text="Остаток" prefWidth="100"/>
+                </columns>
+            </TableView>
+        </Tab>
+    </TabPane>
+
+</VBox>

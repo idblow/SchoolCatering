@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ru.kr.schoolcatering.controller.StaffFormController">
+
+   <padding>
+      <Insets top="20" right="20" bottom="20" left="20"/>
+   </padding>
+
+   <Label fx:id="titleLabel" text="Добавление сотрудника" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+   <Label text="Фамилия"/>
+   <TextField fx:id="lastNameTF"/>
+
+   <Label text="Имя"/>
+   <TextField fx:id="firstNameTF"/>
+
+   <Label text="Отчество"/>
+   <TextField fx:id="patronymicTF"/>
+
+   <Label text="Должность"/>
+   <TextField fx:id="postTF"/>
+
+   <HBox spacing="20" alignment="CENTER">
+      <Button fx:id="saveButton" text="Сохранить" onAction="#onSaveClick" style="-fx-background-color: #27ae60; -fx-text-fill: white;"/>
+      <Button fx:id="cancelButton" text="Отмена" onAction="#onCancelClick" style="-fx-background-color: #95a5a6; -fx-text-fill: white;"/>
+   </HBox>
+
+</VBox>

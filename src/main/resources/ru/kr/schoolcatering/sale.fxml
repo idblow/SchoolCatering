@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ru.kr.schoolcatering.controller.SaleController"
+      style="-fx-background-color: #D4D4D4;">
+
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20"/>
+    </padding>
+
+    <HBox spacing="10">
+        <Label fx:id="searchLabel" text="Поиск ученика:" style="-fx-font-weight: bold; -fx-text-fill: #172F47;"/>
+        <TextField fx:id="searchTF"  HBox.hgrow="ALWAYS" style="-fx-background-color: white; -fx-border-color: #585858; -fx-border-radius: 3;"/>
+        <Button fx:id="searchButton" onAction="#onSearchClick" text="Поиск" style="-fx-background-color: #274569; -fx-text-fill: white; -fx-cursor: hand;"/>
+    </HBox>
+
+    <ListView fx:id="searchResults" managed="false" prefHeight="100" visible="false" style="-fx-background-color: white; -fx-border-color: #585858;"/>
+
+    <GridPane hgap="10" vgap="5">
+        <Label fx:id="studentTitleLabel" text="Ученик:" GridPane.columnIndex="0" GridPane.rowIndex="0" style="-fx-font-weight: bold; -fx-text-fill: #172F47;"/>
+        <Label fx:id="studentLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="0" style="-fx-text-fill: #585858;"/>
+
+        <Label fx:id="classTitleLabel" text="Класс:" GridPane.columnIndex="0" GridPane.rowIndex="1" style="-fx-font-weight: bold; -fx-text-fill: #172F47;"/>
+        <Label fx:id="gradeLabel" text="-" GridPane.columnIndex="1" GridPane.rowIndex="1" style="-fx-text-fill: #585858;"/>
+
+        <Label fx:id="balanceTitleLabel" text="Баланс:" GridPane.columnIndex="0" GridPane.rowIndex="2" style="-fx-font-weight: bold; -fx-text-fill: #172F47;"/>
+        <Label fx:id="balanceLabel" text="0 ₽" GridPane.columnIndex="1" GridPane.rowIndex="2" style="-fx-text-fill: #27ae60; -fx-font-weight: bold;"/>
+    </GridPane>
+
+    <Separator/>
+
+    <Label fx:id="menuTitleLabel" text="Меню на сегодня" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #172F47;"/>
+
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+        <VBox spacing="5" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+            <Label fx:id="breakfastLabel" text="Завтрак" style="-fx-font-weight: bold; -fx-text-fill: #D4B785;"/>
+            <ListView fx:id="breakfastList" VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-border-color: #585858;"/>
+        </VBox>
+
+        <VBox spacing="5" HBox.hgrow="ALWAYS" VBox.vgrow="ALWAYS">
+            <Label fx:id="lunchLabel" text="Обед" style="-fx-font-weight: bold; -fx-text-fill: #D4B785;"/>
+            <ListView fx:id="lunchList" VBox.vgrow="ALWAYS" style="-fx-background-color: white; -fx-border-color: #585858;"/>
+        </VBox>
+    </HBox>
+
+    <Separator/>
+
+    <Label fx:id="cartTitleLabel" text="Выбранные блюда" style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #172F47;"/>
+    <ListView fx:id="cartList" prefHeight="120" style="-fx-background-color: white; -fx-border-color: #585858;"/>
+    <Label fx:id="totalLabel" text="Итого: 0 ₽" style="-fx-font-weight: bold; -fx-font-size: 14px; -fx-text-fill: #172F47;"/>
+
+    <HBox alignment="CENTER" spacing="20">
+        <Button fx:id="cardButton" onAction="#onCardPayment" text="Оплатить картой" style="-fx-background-color: #27ae60; -fx-text-fill: white; -fx-font-size: 14px; -fx-cursor: hand;"/>
+        <Button fx:id="cashButton" onAction="#onCashPayment" text="Оплатить наличными" style="-fx-background-color: #274569; -fx-text-fill: white; -fx-font-size: 14px; -fx-cursor: hand;"/>
+        <Button fx:id="clearButton" onAction="#onClearCart" text="Очистить" style="-fx-background-color: #D4B785; -fx-text-fill: #172F47; -fx-font-size: 14px; -fx-cursor: hand;"/>
+    </HBox>
+
+</VBox>

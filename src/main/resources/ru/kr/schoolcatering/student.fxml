@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox spacing="10" xmlns="http://javafx.com/javafx/17"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="ru.kr.schoolcatering.controller.StudentController"
+      style="-fx-background-color: #D4D4D4;">
+
+    <padding>
+        <Insets bottom="20" left="20" right="20" top="20"/>
+    </padding>
+
+    <Label fx:id="titleLabel" text="Ученики" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #172F47;"/>
+
+      <HBox spacing="10.0">
+
+            <Button fx:id="addButton" mnemonicParsing="false" onAction="#onAddClick" text="Добавить" />
+            <Button fx:id="editButton" mnemonicParsing="false" onAction="#onEditClick" text="Редактировать" />
+            <Button fx:id="deleteButton" mnemonicParsing="false" onAction="#onDeleteClick" text="Удалить" />
+             <Button fx:id="topupButton" mnemonicParsing="false" onAction="#onTopUpClick" text="Пополнить баланс" />
+            <Separator orientation="VERTICAL" prefHeight="12.0" prefWidth="28.0" />
+            <TextField fx:id="searchTF" prefHeight="26.0" prefWidth="224.0" />
+            <Button fx:id="searchButton" mnemonicParsing="false" onAction="#onSearchClick" text="Поиск" />
+
+      </HBox>
+    <TableView fx:id="studentsTable" VBox.vgrow="ALWAYS">
+        <columns>
+          <TableColumn fx:id="LastNameCol" maxWidth="1.7976931348623157E308" minWidth="-Infinity" prefWidth="151.20001602172852" text="Фамилия" />
+            <TableColumn fx:id="NameCol" maxWidth="1.7976931348623157E308" prefWidth="131.9999237060547" text="Имя" />
+            <TableColumn fx:id="PatronymicCol" prefWidth="173.5999755859375" text="Отчество" />
+            <TableColumn fx:id="GradeCol" prefWidth="123.20001220703125" text="Класс" />
+            <TableColumn fx:id="BalanceCol" prefWidth="136.0" text="Баланс" />
+        </columns>
+      </TableView>
+</VBox>
